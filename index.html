@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fulltech Store. Tecnología y belleza capilar en un solo lugar. Explora el catálogo y solicita tu pedido por WhatsApp.">
+<title>Fulltech Store | Tecnología y belleza capilar</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="catalogo.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="header">
+  <div class="wrap bar">
+    <a href="#" class="brand"><span class="mark" aria-hidden="true"><img src="fulltech.jpg" alt=""></span><span>FULL<span class="brand-accent">TECH</span><small>STORE</small></span></a>
+    <nav aria-label="Navegación principal"><a href="#productos">Catálogo</a><a href="#como-comprar">Cómo comprar</a></nav>
+    <div class="header-actions">
+      <a class="header-search" href="#search" aria-label="Buscar en el catálogo"><span class="search-icon" aria-hidden="true"></span><span>Buscar</span></a>
+      <button class="cart-toggle" id="open-cart" type="button">Carrito <span id="cart-count">0</span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="welcome">
+    <div class="hero-copy">
+      <h1 id="welcome">Tecnología y <em>belleza capilar</em></h1>
+      <p class="intro">Encuentra planchas, secadores, consolas y accesorios en un solo lugar.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#productos" data-category="Tecnología">Ver tecnología</a>
+        <a class="button secondary" href="#productos" data-category="Belleza">Ver belleza capilar</a>
+      </div>
+    </div>
+    <img class="hero-art" src="fulltech.jpg" width="1254" height="1254" alt="Fulltech Store. Audífonos y una plancha para el cabello sobre bases iluminadas." fetchpriority="high">
+  </section>
+  <div class="shopping-info" aria-label="Información de compra">
+    <span>Pedidos por WhatsApp</span><span>Opción de pago contraentrega</span><span>Precios en pesos colombianos</span>
+  </div>
+  <section class="catalog" id="productos" aria-labelledby="catalog-title">
+    <div class="catalog-head">
+      <h2 id="catalog-title">Catálogo</h2>
+      <label class="search" for="search"><span class="search-icon" aria-hidden="true"></span><span class="visually-hidden">Buscar productos</span><input id="search" type="search" placeholder="Busca por nombre o marca"></label>
+    </div>
+    <div class="catalog-tools">
+      <div class="filters" id="filters" aria-label="Filtrar productos"></div>
+      <p id="results" role="status"></p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+  <section class="how" id="como-comprar"><h2>Cómo comprar</h2><ol><li><strong>Arma tu carrito</strong><p>Agrega tus productos y ajusta las cantidades.</p></li><li><strong>Completa tus datos</strong><p>Indica dónde recibirás el pedido y cómo prefieres pagar.</p></li><li><strong>Confirma por WhatsApp</strong><p>Te responderemos para confirmar disponibilidad, envío y pedido.</p></li></ol></section>
+</main>
+<footer class="wrap footer"><a href="#" class="brand"><span class="mark" aria-hidden="true"><img src="fulltech.jpg" alt=""></span><span>FULL<span class="brand-accent">TECH</span><small>STORE</small></span></a><a href="#como-comprar">Cómo comprar</a></footer>
+<p id="cart-feedback" role="status" hidden></p>
+<dialog id="cart" aria-labelledby="cart-title"><div class="dialog-inner">
+<button class="close" id="close-cart" type="button" aria-label="Cerrar carrito">×</button>
+<h2 id="cart-title">Mi carrito</h2>
+<p id="cart-empty">Tu carrito está vacío.</p>
+<ul id="cart-items"></ul>
+<div id="cart-summary" hidden>
+  <div class="cart-total"><span>Subtotal de productos</span><strong id="cart-total"></strong></div>
+  <p class="note">El costo de envío se confirma por WhatsApp.</p>
+  <button class="button primary submit" id="start-order" type="button">Completar pedido</button>
+</div>
+</div></dialog>
+<dialog id="checkout" aria-labelledby="checkout-title"><div class="dialog-inner">
+<button class="close" id="close-checkout" type="button" aria-label="Cerrar formulario">×</button><h2 id="checkout-title">Solicitar pedido</h2>
+<div class="summary"><div class="summary-product"><strong id="chosen"></strong><div id="subtotal"></div></div><button class="filter" id="edit-cart" type="button">Editar carrito</button></div>
+<form id="order">
+<fieldset><legend>Datos del cliente</legend><div class="fields"><label>Nombre completo<input name="nombre" autocomplete="name" required maxlength="100"></label><label>Celular<input name="celular" type="tel" inputmode="tel" autocomplete="tel" required maxlength="22"></label></div></fieldset>
+<fieldset><legend>Información de envío</legend><div class="fields"><label>Ciudad o municipio<input name="ciudad" autocomplete="address-level2" required maxlength="80"></label><label>Departamento<input name="departamento" autocomplete="address-level1" required maxlength="80"></label><label class="wide">Dirección de entrega<input name="direccion" autocomplete="street-address" required maxlength="160"></label><label class="wide">Indicaciones adicionales (opcional)<textarea name="indicaciones" rows="2" maxlength="200"></textarea></label></div></fieldset>
+<fieldset><legend>Forma de pago</legend><label class="radio"><input type="radio" name="pago" value="Contraentrega" required> Contraentrega</label><label class="radio"><input type="radio" name="pago" value="Acordar por WhatsApp" required> Acordar por WhatsApp</label></fieldset>
+<div class="payment-proof">
+  <label><input type="checkbox" name="comprobante" value="sí" aria-describedby="proof-help"> Tengo un comprobante de pago para adjuntar</label>
+  <p class="note" id="proof-help">Si ya pagaste, envía el pedido y adjunta el pantallazo en el mismo chat de WhatsApp con el botón de adjuntar.</p>
+</div>
+<p class="note">Al enviar el mensaje, compartes estos datos con la tienda para gestionar tu pedido. La tienda confirma la disponibilidad, el costo de envío y la forma de pago por WhatsApp.</p>
+<p id="order-status" class="note" role="status" hidden></p><button class="button primary submit" type="submit">Continuar a WhatsApp</button>
+</form></div></dialog>
+<dialog id="product-photo" aria-labelledby="photo-title">
+<div class="dialog-inner">
+<button class="close" id="close-photo" type="button" aria-label="Cerrar foto">×</button>
+<h2 id="photo-title"></h2>
+<img id="photo-image" alt="">
+<div id="photo-controls" aria-label="Fotos del producto"></div>
+</div>
+</dialog>
+</body></html>
