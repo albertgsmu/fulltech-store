@@ -13,6 +13,7 @@ const photoDialog = document.querySelector("#product-photo");
 const photoTitle = document.querySelector("#photo-title");
 const photoImage = document.querySelector("#photo-image");
 const photoControls = document.querySelector("#photo-controls");
+const detailAdd = document.querySelector("#detail-add");
 const cart = document.querySelector("#cart");
 const cartItems = document.querySelector("#cart-items");
 const cartFeedback = document.querySelector("#cart-feedback");
@@ -21,6 +22,7 @@ const productsById = new Map(tienda.productos.map(product => [product.id, produc
 const cartQuantities = loadCart();
 let feedbackTimeout;
 let activeFilter = "Todos";
+let viewedProduct;
 
 function makeElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -34,6 +36,7 @@ function searchable(text) {
 }
 
 function openProductPhoto(product) {
+  viewedProduct = product;
   photoTitle.textContent = product.nombre;
   photoImage.src = product.imagen;
   photoImage.alt = product.nombre;
@@ -51,7 +54,34 @@ function openProductPhoto(product) {
       photoControls.append(button);
     }
   }
+  const detail = detallesProducto[product.id];
+  const source = document.querySelector("#detail-source");
+  source.hidden = !detail.fuente;
+  if (detail.fuente) source.href = detail.fuente;
+  else source.removeAttribute("href");
+  document.querySelector("#detail-description").textContent = detail.resumen;
+  document.querySelector("#detail-price").textContent = money.format(product.precio);
+  const specs = [...detail.datos];
+  if (product.precioLive) specs.push(["Precio en vivo", money.format(product.precioLive) + " al apartar durante una transmisión."]);
+  if (product.descripcion) specs.push(["Nota del catálogo", product.descripcion]);
+  if (product.mayorista) specs.push(["Compra", "Referencia del catálogo mayorista."]);
+  const list = document.querySelector("#detail-specs");
+  list.replaceChildren(...specs.map(([name, value]) => {
+    const item = makeElement("div");
+    item.append(makeElement("dt", "", name), makeElement("dd", "", value));
+    return item;
+  }));
+  detailAdd.textContent = "Agregar al carrito";
   photoDialog.showModal();
+  photoDialog.scrollTop = 0;
+}
+
+function addProduct(product) {
+  changeQuantity(product.id, 1);
+  cartFeedback.textContent = product.nombre + " agregado al carrito.";
+  cartFeedback.hidden = false;
+  clearTimeout(feedbackTimeout);
+  feedbackTimeout = setTimeout(() => { cartFeedback.hidden = true; }, 2600);
 }
 
 function showProducts() {
@@ -76,20 +106,14 @@ function showProducts() {
     image.loading = "lazy";
     const viewPhoto = makeElement("button", "product-photo");
     viewPhoto.type = "button";
-    viewPhoto.setAttribute("aria-label", "Ampliar foto de " + product.nombre);
+    viewPhoto.setAttribute("aria-label", "Ver foto y detalles de " + product.nombre);
     viewPhoto.append(image);
     viewPhoto.addEventListener("click", () => openProductPhoto(product));
     const body = makeElement("div", "card-body");
     const buy = makeElement("button", "button buy", "Agregar al carrito");
     buy.type = "button";
     buy.setAttribute("aria-label", "Agregar al carrito: " + product.nombre);
-    buy.addEventListener("click", () => {
-      changeQuantity(product.id, 1);
-      cartFeedback.textContent = product.nombre + " agregado al carrito.";
-      cartFeedback.hidden = false;
-      clearTimeout(feedbackTimeout);
-      feedbackTimeout = setTimeout(() => { cartFeedback.hidden = true; }, 2600);
-    });
+    buy.addEventListener("click", () => addProduct(product));
     body.append(
       makeElement("p", "category", product.categoria + (product.mayorista ? " · Mayorista" : "")),
       makeElement("h3", "", product.nombre)
@@ -252,6 +276,10 @@ document.querySelector("#edit-cart").addEventListener("click", () => {
   cart.showModal();
 });
 document.querySelector("#close-photo").addEventListener("click", () => photoDialog.close());
+detailAdd.addEventListener("click", () => {
+  addProduct(viewedProduct);
+  detailAdd.textContent = "Agregar otra unidad";
+});
 
 form.addEventListener("submit", event => {
   event.preventDefault();
