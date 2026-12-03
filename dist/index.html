@@ -101,10 +101,16 @@
     </div>
   </div>
   <button class="button primary" id="detail-add" type="button">Agregar al carrito</button>
-  <p id="detail-confirmation" role="status" hidden></p>
-  <div class="detail-next" id="detail-next" hidden>
+</div>
+</dialog>
+<dialog id="detail-next" aria-labelledby="detail-next-title" aria-describedby="detail-confirmation">
+<div class="dialog-inner">
+  <button class="close" id="detail-next-close" type="button" aria-label="Cerrar confirmación">×</button>
+  <h2 id="detail-next-title">Agregado al carrito</h2>
+  <p id="detail-confirmation"></p>
+  <div class="detail-next">
     <button class="button" id="detail-continue" type="button">Seguir comprando</button>
-    <button class="button secondary" id="detail-cart" type="button">Ver carrito</button>
+    <button class="button primary" id="detail-pay" type="button">Ir a pagar</button>
   </div>
 </div>
 </dialog>

@@ -76,8 +76,6 @@ function openProductPhoto(product) {
     return item;
   }));
   detailUnits = 1;
-  detailConfirmation.hidden = true;
-  detailNext.hidden = true;
   updateDetailQuantity();
   photoDialog.showModal();
   photoDialog.scrollTop = 0;
@@ -304,16 +302,15 @@ detailMore.addEventListener("click", () => {
 detailAdd.addEventListener("click", () => {
   const units = detailUnits;
   changeQuantity(viewedProduct.id, units);
-  detailConfirmation.hidden = false;
-  detailConfirmation.textContent = units === 1 ? "1 unidad agregada al carrito." : units + " unidades agregadas al carrito.";
-  detailNext.hidden = false;
-  detailUnits = 1;
-  updateDetailQuantity();
-});
-document.querySelector("#detail-continue").addEventListener("click", () => photoDialog.close());
-document.querySelector("#detail-cart").addEventListener("click", () => {
+  detailConfirmation.textContent = units + " × " + viewedProduct.nombre;
   photoDialog.close();
-  cart.showModal();
+  detailNext.showModal();
+});
+document.querySelector("#detail-continue").addEventListener("click", () => detailNext.close());
+document.querySelector("#detail-next-close").addEventListener("click", () => detailNext.close());
+document.querySelector("#detail-pay").addEventListener("click", () => {
+  detailNext.close();
+  openOrder();
 });
 
 form.addEventListener("submit", event => {
