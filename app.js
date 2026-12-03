@@ -14,6 +14,10 @@ const photoTitle = document.querySelector("#photo-title");
 const photoImage = document.querySelector("#photo-image");
 const photoControls = document.querySelector("#photo-controls");
 const detailAdd = document.querySelector("#detail-add");
+const detailLess = document.querySelector("#detail-less");
+const detailMore = document.querySelector("#detail-more");
+const detailConfirmation = document.querySelector("#detail-confirmation");
+const detailNext = document.querySelector("#detail-next");
 const cart = document.querySelector("#cart");
 const cartItems = document.querySelector("#cart-items");
 const cartFeedback = document.querySelector("#cart-feedback");
@@ -23,6 +27,7 @@ const cartQuantities = loadCart();
 let feedbackTimeout;
 let activeFilter = "Todos";
 let viewedProduct;
+let detailUnits = 1;
 
 function makeElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -60,7 +65,6 @@ function openProductPhoto(product) {
   if (detail.fuente) source.href = detail.fuente;
   else source.removeAttribute("href");
   document.querySelector("#detail-description").textContent = detail.resumen;
-  document.querySelector("#detail-price").textContent = money.format(product.precio);
   const specs = [...detail.datos];
   if (product.precioLive) specs.push(["Precio en vivo", money.format(product.precioLive) + " al apartar durante una transmisión."]);
   if (product.descripcion) specs.push(["Nota del catálogo", product.descripcion]);
@@ -71,9 +75,22 @@ function openProductPhoto(product) {
     item.append(makeElement("dt", "", name), makeElement("dd", "", value));
     return item;
   }));
-  detailAdd.textContent = "Agregar al carrito";
+  detailUnits = 1;
+  detailConfirmation.hidden = true;
+  detailNext.hidden = true;
+  updateDetailQuantity();
   photoDialog.showModal();
   photoDialog.scrollTop = 0;
+}
+
+function updateDetailQuantity() {
+  const remaining = Math.max(0, 999 - (cartQuantities.get(viewedProduct.id) || 0));
+  detailUnits = Math.min(Math.max(1, detailUnits), remaining);
+  document.querySelector("#detail-quantity").textContent = detailUnits;
+  document.querySelector("#detail-price").textContent = money.format(viewedProduct.precio * detailUnits);
+  detailLess.disabled = detailUnits <= 1;
+  detailMore.disabled = detailUnits >= remaining;
+  detailAdd.disabled = !detailUnits;
 }
 
 function addProduct(product) {
@@ -276,9 +293,27 @@ document.querySelector("#edit-cart").addEventListener("click", () => {
   cart.showModal();
 });
 document.querySelector("#close-photo").addEventListener("click", () => photoDialog.close());
+detailLess.addEventListener("click", () => {
+  detailUnits -= 1;
+  updateDetailQuantity();
+});
+detailMore.addEventListener("click", () => {
+  detailUnits += 1;
+  updateDetailQuantity();
+});
 detailAdd.addEventListener("click", () => {
-  addProduct(viewedProduct);
-  detailAdd.textContent = "Agregar otra unidad";
+  const units = detailUnits;
+  changeQuantity(viewedProduct.id, units);
+  detailConfirmation.hidden = false;
+  detailConfirmation.textContent = units === 1 ? "1 unidad agregada al carrito." : units + " unidades agregadas al carrito.";
+  detailNext.hidden = false;
+  detailUnits = 1;
+  updateDetailQuantity();
+});
+document.querySelector("#detail-continue").addEventListener("click", () => photoDialog.close());
+document.querySelector("#detail-cart").addEventListener("click", () => {
+  photoDialog.close();
+  cart.showModal();
 });
 
 form.addEventListener("submit", event => {
