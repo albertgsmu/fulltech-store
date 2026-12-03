@@ -630,13 +630,11 @@ const tienda = {
 const detallesProducto = {
   "minorista-02-1": {
     resumen: "Plancha de salón con control digital para ajustar el calor según el peinado.",
-    datos: [["Placas","Recubrimiento de titanio"],["Temperatura","Hasta 250 °C"],["Cable","Giratorio de 3 m"]],
-    fuente: "https://shop.lizzehair.com/es-co/products/plancha-lizze-extreme"
+    datos: [["Placas","Recubrimiento de titanio"],["Temperatura","Hasta 250 °C"],["Cable","Giratorio de 3 m"]]
   },
   "minorista-02-2": {
     resumen: "Alisadora profesional de placas flotantes. Su pantalla permite elegir entre varios niveles de calor.",
-    datos: [["Placas","Titanio de 32 mm"],["Temperatura","17 niveles, hasta 250 °C"],["Voltaje","Doble voltaje automático"]],
-    fuente: "https://mqhair.com/es/pro/plancha-de-pelo-mq-pro-480/"
+    datos: [["Placas","Titanio de 32 mm"],["Temperatura","17 niveles, hasta 250 °C"],["Voltaje","Doble voltaje automático"]]
   },
   "minorista-03-1": {
     resumen: "Plancha de placas anchas para trabajar secciones amplias de cabello.",
@@ -676,8 +674,7 @@ const detallesProducto = {
   },
   "minorista-07-2": {
     resumen: "Alisadora Remington de color vino con controles en el mango.",
-    datos: [["Línea","Triple Infusión"],["Ingredientes del recubrimiento","Queratina, argán y macadamia"]],
-    fuente: "https://www.remingtonlatam.com/co/producto/mujer/cuidado-del-cabello/planchas-alisadoras/plancha-alisadora-remington-triple-infusion/"
+    datos: [["Línea","Triple Infusión"],["Ingredientes del recubrimiento","Queratina, argán y macadamia"]]
   },
   "minorista-08-1": {
     resumen: "Alisadora Remington de la línea queratina.",
@@ -777,13 +774,11 @@ const detallesProducto = {
   },
   "minorista-20-1": {
     resumen: "Secador profesional con motor de corriente alterna y botón de aire frío.",
-    datos: [["Potencia","2.000 W"],["Mantenimiento","Filtro removible"],["Accesorio","Una boquilla"]],
-    fuente: "https://babylissprocolombia.com/producto/secador-profesional-6100/"
+    datos: [["Potencia","2.000 W"],["Mantenimiento","Filtro removible"],["Accesorio","Una boquilla"]]
   },
   "minorista-20-2": {
     resumen: "Secador profesional de la línea Turbo Xtreme.",
-    datos: [["Potencia","1.875 W"],["Tecnología","Generador de iones True Ion según BaBylissPRO"]],
-    fuente: "https://babylissprocolombia.com/producto/secador-babylisspro-profesional-turbo-xtreme/"
+    datos: [["Potencia","1.875 W"],["Tecnología","Generador de iones True Ion según BaBylissPRO"]]
   },
   "minorista-21-1": {
     resumen: "Rizadora con guía en espiral para dar forma al mechón.",
@@ -895,8 +890,7 @@ const detallesProducto = {
   },
   "mayorista-02-2": {
     resumen: "Tablet infantil Nodizz con funda protectora y asa en la foto.",
-    datos: [["Modelo","Npad702"],["Pantalla","7 pulgadas, 1024 × 600"],["Variantes","Confirma color, memoria y batería de la unidad disponible."]],
-    fuente: "https://en.smartberry.com.cn/products/kids-tablet-npad702"
+    datos: [["Modelo","Npad702"],["Pantalla","7 pulgadas, 1024 × 600"],["Variantes","Confirma color, memoria y batería de la unidad disponible."]]
   },
   "mayorista-03-1": {
     resumen: "Juguete infantil interactivo con forma de celular.",
