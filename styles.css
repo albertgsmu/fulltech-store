@@ -133,7 +133,6 @@ input[type="radio"] { accent-color: var(--accent); }
 #detail-specs > div { display: grid; grid-template-columns: minmax(95px, .34fr) 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
 #detail-specs dt { color: var(--accent); font-weight: 700; }
 #detail-specs dd { margin: 0; overflow-wrap: anywhere; }
-#detail-source { display: inline-block; margin-top: 9px; color: var(--accent); font-size: .875rem; text-decoration: underline; }
 .detail-order { position: sticky; bottom: 0; display: grid; gap: 9px; padding: 12px 23px max(14px,env(safe-area-inset-bottom)); background: #101726; border-top: 1px solid #3b4c6b; }
 .detail-order-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
 .detail-price-label, #detail-quantity-label { color: var(--muted); font-size: .875rem; font-weight: 700; }

@@ -60,10 +60,6 @@ function openProductPhoto(product) {
     }
   }
   const detail = detallesProducto[product.id];
-  const source = document.querySelector("#detail-source");
-  source.hidden = !detail.fuente;
-  if (detail.fuente) source.href = detail.fuente;
-  else source.removeAttribute("href");
   document.querySelector("#detail-description").textContent = detail.resumen;
   const specs = [...detail.datos];
   if (product.precioLive) specs.push(["Precio en vivo", money.format(product.precioLive) + " al apartar durante una transmisión."]);
