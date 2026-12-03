@@ -87,10 +87,25 @@
   <dl id="detail-specs"></dl>
   <a id="detail-source" target="_blank" rel="noopener noreferrer" hidden>Consultar ficha del fabricante</a>
 </section>
-<div class="detail-order">
-  <strong id="detail-price"></strong>
-  <button class="button primary" id="detail-add" type="button">Agregar al carrito</button>
 </div>
+<div class="detail-order">
+  <div class="detail-order-row">
+    <div><span class="detail-price-label">Subtotal de selección</span><strong id="detail-price"></strong></div>
+    <div class="detail-stepper">
+      <span id="detail-quantity-label">Cantidad</span>
+      <div role="group" aria-labelledby="detail-quantity-label">
+        <button class="filter" id="detail-less" type="button" aria-label="Reducir cantidad">−</button>
+        <output id="detail-quantity" aria-label="Cantidad seleccionada">1</output>
+        <button class="filter" id="detail-more" type="button" aria-label="Aumentar cantidad">+</button>
+      </div>
+    </div>
+  </div>
+  <button class="button primary" id="detail-add" type="button">Agregar al carrito</button>
+  <p id="detail-confirmation" role="status" hidden></p>
+  <div class="detail-next" id="detail-next" hidden>
+    <button class="button" id="detail-continue" type="button">Seguir comprando</button>
+    <button class="button secondary" id="detail-cart" type="button">Ver carrito</button>
+  </div>
 </div>
 </dialog>
 </body></html>
