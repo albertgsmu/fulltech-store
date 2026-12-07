@@ -58,6 +58,7 @@ h1,h2 { font: 800 clamp(2.55rem,5.5vw,4rem)/1.02 var(--display); letter-spacing:
 .shopping-info { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: .9rem; font-weight: 700; color: var(--muted); }
 .shopping-info span { display: inline-flex; align-items: center; gap: 9px; }
 .shopping-info span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #64e3ff; }
+.shopping-info .shipping-cost { color: #b7f0ff; }
 .catalog { padding: 58px 0 65px; }
 .catalog-head,.catalog-tools { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .catalog-tools { margin: 23px 0 16px; }
@@ -117,6 +118,7 @@ textarea { resize: vertical; }
 .radio { display: inline-flex; align-items: center; gap: 5px; margin-right: 12px; min-height: 32px; }
 input[type="radio"] { accent-color: var(--accent); }
 .note { color: var(--muted); font-size: .875rem; margin: 8px 0 13px; }
+.shipping-note { padding: 10px 12px; border: 1px solid #2e93ad; border-radius: 9px; background: #10202e; color: #d9f6ff; font-weight: 700; }
 #order-status { color: var(--accent); font-weight: 700; }
 .payment-proof { padding: 10px 12px; margin: 0 0 13px; border: 1px solid var(--line); border-radius: 9px; }
 .payment-proof label { display: flex; align-items: center; gap: 8px; min-height: 34px; cursor: pointer; }

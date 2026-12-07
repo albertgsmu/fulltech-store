@@ -55,11 +55,6 @@ function addColor(c={nombre:"",visible:true,imagen:""}){
   const item=row("#colors",[field("Color","color",c.nombre),image,field("Disponible","available",c.visible,"checkbox")]);
   item.dataset.id=c.id||"";item.dataset.image=c.imagen;
 }
-function updateAvailability(){
-  const available=productForm.elements.visible.checked,status=q("#availability-state");
-  status.textContent=available?"Disponible: visible en la tienda":"Agotado: oculto para los clientes";
-  status.classList.toggle("is-hidden",!available);
-}
 function openProduct(product){
   editing=product;
   productForm.reset();
@@ -67,7 +62,6 @@ function openProduct(product){
   for(const k of ["nombre","categoria","precio","precioLive","descripcion"])fields[k].value=product[k]??(k==="categoria"?state.categories[0]:"");
   fields.resumen.value=product.detail?.resumen||"";
   fields.visible.checked=product.visible??true;
-  updateAvailability();
   fields.mayorista.checked=!!product.mayorista;
   q("#product-title").textContent=product.id?"Editar producto":"Nuevo producto";
   q("#product-reference").textContent=product.id?"Referencia "+product.id:"";
@@ -88,7 +82,6 @@ login.addEventListener("submit",event=>run(async()=>{await api("login",{password
 q("#logout").addEventListener("click",()=>run(async()=>{await api("logout",{});location.reload();}));
 q("#search").addEventListener("input",renderProducts);q("#visibility").addEventListener("change",renderProducts);
 q("#new-product").addEventListener("click",()=>openProduct({}));
-productForm.elements.visible.addEventListener("change",updateAvailability);
 q("#cancel-product").addEventListener("click",()=>{productForm.hidden=true;q("#new-product").focus();});
 q("#new-spec").addEventListener("click",()=>addSpec());q("#new-color").addEventListener("click",()=>addColor());
 categoryForm.elements.previous.addEventListener("change",()=>{categoryForm.elements.name.value=categoryForm.elements.previous.value;});
