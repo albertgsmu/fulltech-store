@@ -18,11 +18,18 @@ const detailLess = document.querySelector("#detail-less");
 const detailMore = document.querySelector("#detail-more");
 const detailConfirmation = document.querySelector("#detail-confirmation");
 const detailNext = document.querySelector("#detail-next");
+const detailColor = document.querySelector("#detail-color");
 const cart = document.querySelector("#cart");
 const cartItems = document.querySelector("#cart-items");
 const cartFeedback = document.querySelector("#cart-feedback");
 const cartKey = "fulltech-cart";
-const productsById = new Map(tienda.productos.map(product => [product.id, product]));
+const productsById = new Map(tienda.productos.flatMap(product => {
+  if (!product.colors?.length) return [[product.id, product]];
+  return product.colors.map(color => [product.id + "~" + color.id, {
+    ...product, id: product.id + "~" + color.id, reference: product.id,
+    nombre: product.nombre + " · " + color.nombre, imagen: color.imagen || product.imagen
+  }]);
+}));
 const cartQuantities = loadCart();
 let feedbackTimeout;
 let activeFilter = "Todos";
@@ -72,13 +79,20 @@ function openProductPhoto(product) {
     return item;
   }));
   detailUnits = 1;
+  document.querySelector("#detail-color-field").hidden = !product.colors?.length;
+  detailColor.replaceChildren(...(product.colors || []).map(color => new Option(color.nombre, product.id + "~" + color.id)));
+  updateDetailColor();
   updateDetailQuantity();
   photoDialog.showModal();
   photoDialog.scrollTop = 0;
 }
 
+function updateDetailColor() {
+  if (detailColor.value) photoImage.src = productsById.get(detailColor.value).imagen;
+}
+
 function updateDetailQuantity() {
-  const remaining = Math.max(0, 999 - (cartQuantities.get(viewedProduct.id) || 0));
+  const remaining = Math.max(0, 999 - (cartQuantities.get(detailColor.value || viewedProduct.id) || 0));
   detailUnits = Math.min(Math.max(1, detailUnits), remaining);
   document.querySelector("#detail-quantity").textContent = detailUnits;
   document.querySelector("#detail-price").textContent = money.format(viewedProduct.precio * detailUnits);
@@ -121,10 +135,12 @@ function showProducts() {
     viewPhoto.append(image);
     viewPhoto.addEventListener("click", () => openProductPhoto(product));
     const body = makeElement("div", "card-body");
-    const buy = makeElement("button", "button buy", "Agregar al carrito");
+    const hasColors = !!product.colors?.length;
+    const action = hasColors ? "Elegir color" : "Agregar al carrito";
+    const buy = makeElement("button", "button buy", action);
     buy.type = "button";
-    buy.setAttribute("aria-label", "Agregar al carrito: " + product.nombre);
-    buy.addEventListener("click", () => addProduct(product));
+    buy.setAttribute("aria-label", action + ": " + product.nombre);
+    buy.addEventListener("click", () => hasColors ? openProductPhoto(product) : addProduct(product));
     body.append(
       makeElement("p", "category", product.categoria + (product.mayorista ? " · Mayorista" : "")),
       makeElement("h3", "", product.nombre)
@@ -235,7 +251,7 @@ function buildOrderMessage(order, details) {
     "",
     "Productos:",
     ...order.lines.map(({ product, units }) =>
-      units + " × " + product.nombre + " (" + product.id + (product.mayorista ? " · Mayorista" : "") + "): "
+      units + " × " + product.nombre + " (" + (product.reference || product.id) + (product.mayorista ? " · Mayorista" : "") + "): "
         + money.format(product.precio * units)),
     "Subtotal de productos: " + money.format(order.total) + " COP",
     "",
@@ -260,7 +276,8 @@ function selectCategory(category) {
   showProducts();
 }
 
-for (const category of ["Todos", "Belleza", "Tecnología", "Mayorista"]) {
+const categories = tienda.categorias || ["Belleza", "Tecnología"];
+for (const category of ["Todos", ...categories, "Mayorista"]) {
   const button = makeElement("button", "filter", category);
   button.type = "button";
   button.setAttribute("aria-pressed", String(category === activeFilter));
@@ -271,11 +288,25 @@ for (const category of ["Todos", "Belleza", "Tecnología", "Mayorista"]) {
 for (const link of document.querySelectorAll("[data-category]")) {
   link.addEventListener("click", () => {
     search.value = "";
-    selectCategory(link.dataset.category);
+    selectCategory(categories.includes(link.dataset.category) ? link.dataset.category : "Todos");
   });
 }
 
 search.addEventListener("input", showProducts);
+if (tienda.administracion) {
+  let taps = 0;
+  let lastTap = 0;
+  document.querySelector("#store-logo").addEventListener("click", event => {
+    const now = performance.now();
+    taps = now - lastTap <= 1500 ? taps + 1 : 1;
+    lastTap = now;
+    if (taps === 5) {
+      event.preventDefault();
+      taps = 0;
+      window.location.assign("admin");
+    }
+  });
+}
 showProducts();
 renderCart();
 document.querySelector("#open-cart").addEventListener("click", () => cart.showModal());
@@ -287,6 +318,10 @@ document.querySelector("#edit-cart").addEventListener("click", () => {
   cart.showModal();
 });
 document.querySelector("#close-photo").addEventListener("click", () => photoDialog.close());
+detailColor.addEventListener("change", () => {
+  updateDetailColor();
+  updateDetailQuantity();
+});
 detailLess.addEventListener("click", () => {
   detailUnits -= 1;
   updateDetailQuantity();
@@ -297,8 +332,9 @@ detailMore.addEventListener("click", () => {
 });
 detailAdd.addEventListener("click", () => {
   const units = detailUnits;
-  changeQuantity(viewedProduct.id, units);
-  detailConfirmation.textContent = units + " × " + viewedProduct.nombre;
+  const product = productsById.get(detailColor.value || viewedProduct.id);
+  changeQuantity(product.id, units);
+  detailConfirmation.textContent = units + " × " + product.nombre;
   photoDialog.close();
   detailNext.showModal();
 });
