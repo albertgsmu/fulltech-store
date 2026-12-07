@@ -264,7 +264,7 @@ function buildOrderMessage(order, details) {
     "Forma de pago: " + details.get("pago"),
     ...(details.has("comprobante") ? ["Comprobante de pago: lo adjuntaré en este chat."] : []),
     "",
-    "¿Me pueden confirmar la disponibilidad y el costo del envío? Gracias."
+    "El cliente asume el envío: $10.000 COP dentro de Bogotá o $15.000 COP a las afueras. Confirmar zona y total. Gracias."
   ].join("\n");
 }
 

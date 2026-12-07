@@ -34,6 +34,7 @@
   </section>
   <div class="shopping-info" aria-label="Información de compra">
     <span>Pedidos por WhatsApp</span><span>Opción de pago contraentrega</span><span>Precios en pesos colombianos</span>
+    <span class="shipping-cost">Envío a cargo del cliente: Bogotá $10.000 · Afueras $15.000</span>
   </div>
   <section class="catalog" id="productos" aria-labelledby="catalog-title">
     <div class="catalog-head">
@@ -57,7 +58,7 @@
 <ul id="cart-items"></ul>
 <div id="cart-summary" hidden>
   <div class="cart-total"><span>Subtotal de productos</span><strong id="cart-total"></strong></div>
-  <p class="note">El costo de envío se confirma por WhatsApp.</p>
+  <p class="note shipping-note">Envío a cargo del cliente: $10.000 en Bogotá y $15.000 a las afueras. Se suma al subtotal.</p>
   <button class="button primary submit" id="start-order" type="button">Completar pedido</button>
 </div>
 </div></dialog>
@@ -66,13 +67,13 @@
 <div class="summary"><div class="summary-product"><strong id="chosen"></strong><div id="subtotal"></div></div><button class="filter" id="edit-cart" type="button">Editar carrito</button></div>
 <form id="order">
 <fieldset><legend>Datos del cliente</legend><div class="fields"><label>Nombre completo<input name="nombre" autocomplete="name" required maxlength="100"></label><label>Celular<input name="celular" type="tel" inputmode="tel" autocomplete="tel" required maxlength="22"></label></div></fieldset>
-<fieldset><legend>Información de envío</legend><div class="fields"><label>Ciudad o municipio<input name="ciudad" autocomplete="address-level2" required maxlength="80"></label><label>Departamento<input name="departamento" autocomplete="address-level1" required maxlength="80"></label><label class="wide">Dirección de entrega<input name="direccion" autocomplete="street-address" required maxlength="160"></label><label class="wide">Indicaciones adicionales (opcional)<textarea name="indicaciones" rows="2" maxlength="200"></textarea></label></div></fieldset>
+<fieldset><legend>Información de envío</legend><p class="shipping-note">Envío a cargo del cliente: $10.000 en Bogotá y $15.000 a las afueras. Se suma al subtotal.</p><div class="fields"><label>Ciudad o municipio<input name="ciudad" autocomplete="address-level2" required maxlength="80"></label><label>Departamento<input name="departamento" autocomplete="address-level1" required maxlength="80"></label><label class="wide">Dirección de entrega<input name="direccion" autocomplete="street-address" required maxlength="160"></label><label class="wide">Indicaciones adicionales (opcional)<textarea name="indicaciones" rows="2" maxlength="200"></textarea></label></div></fieldset>
 <fieldset><legend>Forma de pago</legend><label class="radio"><input type="radio" name="pago" value="Contraentrega" required> Contraentrega</label><label class="radio"><input type="radio" name="pago" value="Acordar por WhatsApp" required> Acordar por WhatsApp</label></fieldset>
 <div class="payment-proof">
   <label><input type="checkbox" name="comprobante" value="sí" aria-describedby="proof-help"> Tengo un comprobante de pago para adjuntar</label>
   <p class="note" id="proof-help">Si ya pagaste, envía el pedido y adjunta el pantallazo en el mismo chat de WhatsApp con el botón de adjuntar.</p>
 </div>
-<p class="note">Al enviar el mensaje, compartes estos datos con la tienda para gestionar tu pedido. La tienda confirma la disponibilidad, el costo de envío y la forma de pago por WhatsApp.</p>
+<p class="note">Al enviar el mensaje, compartes estos datos con la tienda para gestionar tu pedido. Confirmaremos disponibilidad y total por WhatsApp.</p>
 <p id="order-status" class="note" role="status" hidden></p><button class="button primary submit" type="submit">Continuar a WhatsApp</button>
 </form></div></dialog>
 <dialog id="product-photo" aria-labelledby="photo-title">
