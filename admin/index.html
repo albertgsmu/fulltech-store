@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administración · Fulltech Store</title><link rel="stylesheet" href="/admin/panel.css"><script defer src="/admin/panel.js"></script></head>
+<body><main>
+<header><div><p>FULLTECH STORE</p><h1>Administración</h1></div><button id="logout" type="button" hidden>Cerrar sesión</button></header>
+<p id="message" role="status"></p>
+<form id="login" hidden><h2 id="login-title">Iniciar sesión</h2><label>Clave de administración<input name="password" type="password" required maxlength="128"></label><button class="primary">Entrar</button></form>
+<div id="panel" hidden>
+<section><h2>Categorías</h2><form id="category-form" class="grid"><label>Acción<select name="previous"></select></label><label>Nombre de categoría<input name="name" required maxlength="60"></label><button class="primary">Guardar categoría</button></form></section>
+<section><div class="toolbar"><h2>Productos</h2><button class="primary" id="new-product" type="button">Nuevo producto</button></div>
+<div class="grid"><label>Buscar por nombre o referencia<input id="search" type="search"></label><label>Visibilidad<select id="visibility"><option value="">Todos</option><option value="true">Visibles</option><option value="false">Ocultos</option></select></label></div><ul id="products"></ul></section>
+<form id="product-form" hidden>
+<div class="toolbar"><h2 id="product-title">Editar producto</h2><button id="cancel-product" type="button">Volver a la lista</button></div>
+<p id="product-reference"></p>
+<fieldset class="availability"><legend>Disponibilidad</legend><label class="check"><input type="checkbox" name="visible"> Mostrar este producto en la tienda</label><p id="availability-state" role="status"></p><p>Si se agotó, desmarca la opción. El producto y sus fotos se conservarán en el panel para que puedas volver a mostrarlo cuando tengas inventario.</p></fieldset>
+<div class="grid">
+<label>Nombre<input name="nombre" required maxlength="140"></label><label>Categoría<select name="categoria" required></select></label>
+<label>Precio en COP<input name="precio" type="number" min="1" max="999999999" required></label><label>Precio en vivo (opcional)<input name="precioLive" type="number" min="1" max="999999999"></label>
+</div>
+<label>Descripción de la ficha<textarea name="resumen" required maxlength="1000"></textarea></label>
+<label>Nota del catálogo (opcional)<textarea name="descripcion" maxlength="500"></textarea></label>
+<div class="grid"><label>Foto principal<input name="imagen" type="file" accept="image/jpeg,image/png,image/webp"><small id="current-photo"></small></label><label>Foto adicional (opcional)<input name="fotoAdicional" type="file" accept="image/jpeg,image/png,image/webp"><small id="current-extra-photo"></small></label></div>
+<label class="check"><input type="checkbox" name="removeExtra"> Quitar foto adicional</label>
+<fieldset><legend>Especificaciones</legend><div id="specs"></div><button id="new-spec" type="button">Agregar detalle</button></fieldset>
+<fieldset><legend>Colores</legend><p>Agrega un color por variante. Desmarca disponible para retirarlo de la tienda y conservarlo aquí.</p><div id="colors"></div><button id="new-color" type="button">Agregar color</button></fieldset>
+<label class="check"><input type="checkbox" name="mayorista"> Referencia mayorista</label>
+<button class="primary">Guardar producto</button>
+</form></div></main></body></html>
