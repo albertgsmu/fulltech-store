@@ -3,6 +3,8 @@ const path = require("node:path");
 const vm = require("node:vm");
 const crypto = require("node:crypto");
 
+const production = process.env.NODE_ENV === "production";
+if (production && !process.env.FULLTECH_DATA_DIR) throw Error("FULLTECH_DATA_DIR debe apuntar al disco persistente en producción.");
 const dir = process.env.FULLTECH_DATA_DIR || path.join(__dirname, ".datos-fulltech");
 const db = path.join(dir, "catalogo.json");
 const keyFile = path.join(dir, "clave.json");
@@ -10,6 +12,21 @@ const seed = vm.runInNewContext(fs.readFileSync(path.join(__dirname,"dist","cata
 const sessions = new Map();
 let attempts = 0;
 let lockedUntil = 0;
+function allowedHost(req) {
+  const host = (req.headers.host || "").toLowerCase();
+  if (!production) return /^localhost:\d+$|^127\.0\.0\.1:\d+$/.test(host);
+  const hosts = [process.env.RENDER_EXTERNAL_HOSTNAME, ...(process.env.FULLTECH_ALLOWED_HOSTS || "").split(",")]
+    .map(value => (value || "").trim().toLowerCase()).filter(Boolean);
+  return hosts.includes(host);
+}
+function sameOrigin(req) {
+  if (!req.headers.origin) return false;
+  try {
+    const origin = new URL(req.headers.origin);
+    const host = (req.headers.host || "").toLowerCase();
+    return origin.protocol === (production ? "https:" : "http:") && origin.host.toLowerCase() === host;
+  } catch { return false; }
+}
 
 function save(file, value) {
   fs.mkdirSync(dir, {recursive:true});
@@ -54,7 +71,7 @@ function read(req, limit=2_900_000) {
 }
 const tokenOf = req => /(?:^|;\s*)fulltech_admin=([a-f0-9]{64})(?:;|$)/.exec(req.headers.cookie || "")?.[1];
 const validSession = req => (sessions.get(tokenOf(req)) || 0) > Date.now();
-const cookie = (value,age) => "fulltech_admin="+value+"; Path=/admin; HttpOnly; SameSite=Strict; Max-Age="+age;
+const cookie = (value,age) => "fulltech_admin="+value+"; Path=/admin; HttpOnly; SameSite=Strict; Max-Age="+age+(production?"; Secure":"");
 function validateText(value, max, required=true) {
   if (typeof value!=="string" || value.trim().length>max || (required&&!value.trim())) throw Error("Revisa los campos obligatorios y su longitud.");
   return value.trim();
@@ -116,8 +133,8 @@ function upload(input) {
   return "media/"+key;
 }
 async function admin(req,res,route) {
-  if (!/^localhost:\d+$|^127\.0\.0\.1:\d+$/.test(req.headers.host || "")) return send(res,403,{error:"Acceso local requerido."});
-  if(req.method==="POST" && (req.headers.origin!=="http://"+req.headers.host || !req.headers["content-type"]?.startsWith("application/json")))return send(res,403,{error:"Origen no autorizado."});
+  if (!allowedHost(req)) return send(res,403,{error:"Host no autorizado."});
+  if(req.method==="POST" && (!sameOrigin(req) || !req.headers["content-type"]?.startsWith("application/json")))return send(res,403,{error:"Origen no autorizado."});
   const configured=fs.existsSync(keyFile);
   if(route==="/admin/api/session"&&req.method==="GET")return send(res,200,{configured,authenticated:validSession(req)});
   if(route==="/admin/api/login"&&req.method==="POST"){

@@ -11,7 +11,8 @@ const types = {
   ".png": "image/png",
   ".webp": "image/webp"
 };
-const port = Number(process.argv[2] || 8080);
+const port = Number(process.env.PORT || process.argv[2] || 8080);
+const host = process.env.HOST || (process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1");
 
 http.createServer(async (request, response) => {
   const route = request.url.split("?")[0];
@@ -37,4 +38,4 @@ http.createServer(async (request, response) => {
     if (route.startsWith("/admin/api/")) return send(response,400,{error:error.code ? "No fue posible guardar o leer los datos." : error.message});
     response.writeHead(error.code === "ENOENT" ? 404 : 500).end();
   }
-}).listen(port, "127.0.0.1", () => console.log("http://localhost:" + port));
+}).listen(port, host, () => console.log("Fulltech Store escuchando en " + host + ":" + port));
