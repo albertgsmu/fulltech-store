@@ -1,0 +1,15 @@
+{
+  "name": "fulltech-store-cloudflare",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:cloudflare": "node scripts/build-cloudflare.cjs",
+    "dev:cloudflare": "npm run build:cloudflare && wrangler dev",
+    "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy",
+    "db:local": "wrangler d1 migrations apply fulltech-store --local",
+    "db:remote": "wrangler d1 migrations apply fulltech-store --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

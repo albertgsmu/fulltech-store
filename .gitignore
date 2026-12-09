@@ -1,2 +1,7 @@
 .datos-fulltech/
 .openai/
+node_modules/
+.cloudflare-build/
+cloudflare/seed.generated.js
+.wrangler/
+.dev.vars

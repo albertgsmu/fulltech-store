@@ -3,7 +3,7 @@
 <body><main>
 <header><div><p>FULLTECH STORE</p><h1>Administración</h1></div><button id="logout" type="button" hidden>Cerrar sesión</button></header>
 <p id="message" role="status"></p>
-<form id="login" hidden><h2 id="login-title">Iniciar sesión</h2><label>Clave de administración<input name="password" type="password" required maxlength="128"></label><button class="primary">Entrar</button></form>
+<form id="login" hidden><h2 id="login-title">Iniciar sesión</h2><label id="setup-token-wrap" hidden>Token inicial de Cloudflare<input name="setupToken" type="password" maxlength="128" autocomplete="off"></label><label>Clave de administración<input name="password" type="password" required maxlength="128"></label><button class="primary">Entrar</button></form>
 <div id="panel" hidden>
 <section><h2>Categorías</h2><form id="category-form" class="grid"><label>Acción<select name="previous"></select></label><label>Nombre de categoría<input name="name" required maxlength="60"></label><button class="primary">Guardar categoría</button></form></section>
 <section><div class="toolbar"><h2>Productos</h2><button class="primary" id="new-product" type="button">Nuevo producto</button></div>

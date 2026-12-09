@@ -75,10 +75,12 @@ async function photo(input,fallback){
   const file=input.files[0];
   if(!file)return fallback||"";
   if(file.size>2_000_000)throw Error("Cada foto debe pesar hasta 2 MB.");
-  const encoded=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(",")[1]);reader.onerror=reject;reader.readAsDataURL(file);});
-  return (await api("photo",{image:encoded})).url;
+  const response=await fetch("/admin/api/photo",{method:"POST",headers:{"Content-Type":file.type},body:file});
+  const result=await response.json();
+  if(!response.ok)throw Error(result.error);
+  return result.url;
 }
-login.addEventListener("submit",event=>run(async()=>{await api("login",{password:login.elements.password.value});login.reset();await refresh();message("");},event));
+login.addEventListener("submit",event=>run(async()=>{await api("login",{password:login.elements.password.value,setupToken:login.elements.setupToken.value});login.reset();await refresh();message("");},event));
 q("#logout").addEventListener("click",()=>run(async()=>{await api("logout",{});location.reload();}));
 q("#search").addEventListener("input",renderProducts);q("#visibility").addEventListener("change",renderProducts);
 q("#new-product").addEventListener("click",()=>openProduct({}));
@@ -112,10 +114,15 @@ productForm.addEventListener("submit",event=>run(async()=>{
 run(async()=>{
   const session=await api("session");
   if(session.authenticated){await refresh();return;}
-  q("#login-title").textContent=session.configured?"Iniciar sesión":"Crear clave de administración";
+  const setupToken=q("#setup-token-wrap");
+  if(!session.configured&&session.setupAvailable===false){message("Falta configurar el secreto inicial de administración en Cloudflare.",true);return;}
+  const cloudflareSetup=!session.configured&&session.setupAvailable===true;
+  setupToken.hidden=!cloudflareSetup;
+  login.elements.setupToken.required=cloudflareSetup;
+  q("#login-title").textContent=session.configured?"Iniciar sesión":cloudflareSetup?"Configurar acceso inicial":"Crear clave de administración";
   const password=login.elements.password;
   password.autocomplete=session.configured?"current-password":"new-password";
-  password.minLength=session.configured?1:12;
-  if(!session.configured)password.placeholder="Mínimo 12 caracteres";
+  password.minLength=session.configured?1:14;
+  if(!session.configured)password.placeholder="Mínimo 14 caracteres";
   login.hidden=false;
 });

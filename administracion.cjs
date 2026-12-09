@@ -69,6 +69,17 @@ function read(req, limit=2_900_000) {
     req.on("end",()=>{try{resolve(JSON.parse(Buffer.concat(chunks).toString("utf8")));}catch{reject(Error("Datos inválidos."));}});
   });
 }
+function readBinary(req, limit=2_000_000) {
+  return new Promise((resolve,reject)=>{
+    let size=0, chunks=[], tooBig=false;
+    req.on("data",chunk=>{
+      size+=chunk.length;
+      if(size>limit){tooBig=true;chunks=[];}else if(!tooBig)chunks.push(chunk);
+    });
+    req.on("error",reject);
+    req.on("end",()=>tooBig?reject(Error("La foto debe pesar hasta 2 MB.")):resolve(Buffer.concat(chunks)));
+  });
+}
 const tokenOf = req => /(?:^|;\s*)fulltech_admin=([a-f0-9]{64})(?:;|$)/.exec(req.headers.cookie || "")?.[1];
 const validSession = req => (sessions.get(tokenOf(req)) || 0) > Date.now();
 const cookie = (value,age) => "fulltech_admin="+value+"; Path=/admin; HttpOnly; SameSite=Strict; Max-Age="+age+(production?"; Secure":"");
@@ -119,8 +130,7 @@ function saveProduct(state, input) {
   else state.products.push(product);
   return product;
 }
-function upload(input) {
-  const bytes=Buffer.from(input.image||"","base64");
+function uploadBytes(bytes) {
   if(!bytes.length||bytes.length>2_000_000)throw Error("La foto debe pesar hasta 2 MB.");
   let ext;
   if(bytes.subarray(0,3).equals(Buffer.from([255,216,255])))ext="jpg";
@@ -132,9 +142,12 @@ function upload(input) {
   fs.writeFileSync(path.join(dir,"media",key),bytes,{mode:0o600,flag:"wx"});
   return "media/"+key;
 }
+function upload(input) { return uploadBytes(Buffer.from(input.image||"","base64")); }
 async function admin(req,res,route) {
   if (!allowedHost(req)) return send(res,403,{error:"Host no autorizado."});
-  if(req.method==="POST" && (!sameOrigin(req) || !req.headers["content-type"]?.startsWith("application/json")))return send(res,403,{error:"Origen no autorizado."});
+  const contentType=req.headers["content-type"]||"";
+  const validBodyType=contentType.startsWith("application/json")||(route==="/admin/api/photo"&&contentType.startsWith("image/"));
+  if(req.method==="POST" && (!sameOrigin(req) || !validBodyType))return send(res,403,{error:"Origen no autorizado."});
   const configured=fs.existsSync(keyFile);
   if(route==="/admin/api/session"&&req.method==="GET")return send(res,200,{configured,authenticated:validSession(req)});
   if(route==="/admin/api/login"&&req.method==="POST"){
@@ -161,7 +174,10 @@ async function admin(req,res,route) {
     return send(res,200,{ok:true},{"Set-Cookie":cookie("",0)});
   }
   if(route==="/admin/api/catalog"&&req.method==="GET")return send(res,200,data());
-  if(route==="/admin/api/photo"&&req.method==="POST")return send(res,201,{url:upload(await read(req))});
+  if(route==="/admin/api/photo"&&req.method==="POST"){
+    const url=contentType.startsWith("application/json")?upload(await read(req)):uploadBytes(await readBinary(req));
+    return send(res,201,{url});
+  }
   if(route==="/admin/api/product"&&req.method==="POST"){
     const input=await read(req);
     const state=data();
