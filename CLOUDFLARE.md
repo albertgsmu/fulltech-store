@@ -21,4 +21,4 @@ En Cloudflare, abre **Workers & Pages**, selecciona `fulltech-store` y conecta e
 
 ## Desarrollo local
 
-Después de crear los recursos, ejecuta `npm run db:local` para preparar el D1 local y `npm run dev:cloudflare` para abrir la tienda en el servidor local de Wrangler. El acceso local inicial también requiere configurar `ADMIN_SETUP_TOKEN` en un archivo `.dev.vars` ignorado por Git.
+Después de crear los recursos, ejecuta `npm run db:local` para preparar el D1 local y `npm run dev:cloudflare` para abrir la tienda en el servidor local de Wrangler. En `localhost` puedes crear la clave administrativa sin el token temporal de producción.

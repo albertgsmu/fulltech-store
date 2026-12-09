@@ -116,10 +116,10 @@ run(async()=>{
   if(session.authenticated){await refresh();return;}
   const setupToken=q("#setup-token-wrap");
   if(!session.configured&&session.setupAvailable===false){message("Falta configurar el secreto inicial de administración en Cloudflare.",true);return;}
-  const cloudflareSetup=!session.configured&&session.setupAvailable===true;
-  setupToken.hidden=!cloudflareSetup;
-  login.elements.setupToken.required=cloudflareSetup;
-  q("#login-title").textContent=session.configured?"Iniciar sesión":cloudflareSetup?"Configurar acceso inicial":"Crear clave de administración";
+  const setupRequired=!session.configured&&session.setupTokenRequired===true;
+  setupToken.hidden=!setupRequired;
+  login.elements.setupToken.required=setupRequired;
+  q("#login-title").textContent=session.configured?"Iniciar sesión":setupRequired?"Configurar acceso inicial":"Crear clave de administración";
   const password=login.elements.password;
   password.autocomplete=session.configured?"current-password":"new-password";
   password.minLength=session.configured?1:14;

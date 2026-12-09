@@ -218,8 +218,9 @@ async function login(request, env) {
 
   let current = await credential(env);
   if (!current) {
-    if (!env.ADMIN_SETUP_TOKEN) return json({ error: "Falta configurar el secreto inicial de administración en Cloudflare." }, 503);
-    if (!equalText(body.setupToken, env.ADMIN_SETUP_TOKEN) || password.length < 14) return failedLogin(env, lock);
+    const localHost = ["localhost", "127.0.0.1"].includes(new URL(request.url).hostname);
+    if (!env.ADMIN_SETUP_TOKEN && !localHost) return json({ error: "Falta configurar el secreto inicial de administración en Cloudflare." }, 503);
+    if ((!localHost && !equalText(body.setupToken, env.ADMIN_SETUP_TOKEN)) || password.length < 14) return failedLogin(env, lock);
     const salt = randomHex(16);
     const hash = await passwordHash(password, salt);
     await env.DB.prepare("INSERT OR IGNORE INTO admin_credentials (id, salt, password_hash, created_at) VALUES (1, ?, ?, ?)")
@@ -278,7 +279,8 @@ async function adminApi(request, env) {
 
   if (route === "/admin/api/session" && request.method === "GET") {
     const current = await credential(env);
-    return json({ configured: !!current, setupAvailable: !!env.ADMIN_SETUP_TOKEN, authenticated: await validSession(request, env) });
+    const localHost = ["localhost", "127.0.0.1"].includes(new URL(request.url).hostname);
+    return json({ configured: !!current, setupAvailable: !!env.ADMIN_SETUP_TOKEN || localHost, setupTokenRequired: !!env.ADMIN_SETUP_TOKEN && !localHost, authenticated: await validSession(request, env) });
   }
   if (route === "/admin/api/login" && request.method === "POST") return login(request, env);
   if (route === "/admin/api/logout" && request.method === "POST") {
